@@ -25,8 +25,12 @@ Open the Vite URL to play, pause and scrub the built-in market blockout. The sce
 - `src/main.ts`: minimal browser preview.
 - `docs/architecture.md`: design decisions and next milestones.
 
-This is a previsualisation prototype, not yet an AI-powered production system. Live model integration, GLB assets, human approval persistence, video export and generative video are subsequent work.
+This is a local previsualisation prototype with an optional model adapter. GLB assets, human approval persistence, video export and generative video are subsequent work.
 
 ## Development
 
 Feature branches target `staging`. Promote reviewed, green changes from staging to main. Do not commit credentials or unreviewed generated code.
+
+## Local AI scene revision
+
+Copy `.env.example` to `.env.local`, configure an OpenAI-compatible API base URL and model, and optionally set the API key. Restart `npm run dev` and enter a natural-language revision in the preview. The local Vite middleware keeps credentials server-side; the production static build has no model endpoint yet. A prompt submits the current scene to the configured provider, so use non-sensitive data. The model gets at most two attempts, with a shared 60-second timeout. Cancellation leaves the current scene unchanged.
